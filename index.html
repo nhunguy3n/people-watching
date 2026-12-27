@@ -4,13 +4,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-  <canvas id="window" width="1600" height="900" style="width:100%; max-width:900px;"></canvas>
+  <canvas id="tester animation" width="1600" height="900" style="width:100%; max-width:900px;"></canvas>
 
   <script src="https://unpkg.com/@rive-app/canvas"></script>
   <script>
     const r = new rive.Rive({
-      src: "window.riv",
-      canvas: document.getElementById("window"),
+      src: "tester animation.riv",
+      canvas: document.getElementById("tester animation"),
       autoplay: true,
       stateMachines: "State Machine 1",
       onLoad: () => r.resizeDrawingSurfaceToCanvas(),
