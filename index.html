@@ -8,12 +8,20 @@
 
   <script src="https://unpkg.com/@rive-app/canvas"></script>
   <script>
+    const canvas = document.getElementById("tester animation");
     const r = new rive.Rive({
       src: "tester animation.riv",
-      canvas: document.getElementById("tester animation"),
+      canvas: canvas,
       autoplay: true,
       stateMachines: "State Machine 1",
       onLoad: () => r.resizeDrawingSurfaceToCanvas(),
+    });
+
+    let paused = false;
+    canvas.addEventListener("click", () => {
+      paused = !paused;
+      if (paused) r.pause();
+      else r.play();
     });
   </script>
 </body>
