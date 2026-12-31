@@ -5,14 +5,36 @@
 
   <style>
     #fade {
+        flex-direction: column;
         position: fixed;
         inset: 0;
         background: black;
         pointer-events: none; /* lets clicks reach the canvas */
-        transition: opacity 30s ease;
+        transition: opacity 1s ease 5s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
     }
     #fade.hidden {
         opacity: 0;
+    }
+    #fade h1 {
+        color: white;
+        font-family: Georgia, serif;
+        font-size: 8vw;
+        transition: opacity 1s ease 2s;
+        margin: 0;
+    }
+    #fade.hidden h1 {
+        opacity: 0;
+    }
+    #fade p {
+        color: #ccc;
+        font-size: Georgia, serif;
+        font-size: 3vw;
+        margin: 10px 0 0;
+        transition: opacity 1s ease 2s;
     }
 
     html, body {
@@ -20,6 +42,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
+    background: #F6ECCF;
     }
     canvas {
     display: block;
@@ -31,23 +54,33 @@
 </head>
 <body>
   
-  <div id="fade"></div>
+  <div id="fade">
+    <h1>people watching</h1>
+    <p>saigon's streets</p>
+  </div>
+    
+
+  
   <canvas id="tester animation"></canvas>
 
   <script src="https://unpkg.com/@rive-app/canvas"></script>
   <script>
+    const FILE = "saigon streets animated.riv";
+    const STATE_MACHINE = "State Machine 1";
+
     const canvas = document.getElementById("tester animation");
     const r = new rive.Rive({
-      src: "tester animation.riv",
-      canvas: canvas,
-      autoplay: true,
-      stateMachines: "State Machine 1",
-      layout: new rive.Layout({ fit: rive.Fit.Cover }),
-      onLoad: () => {r.resizeDrawingSurfaceToCanvas();
-        document.getElementById("fade").classList.add("hidden");},
-      onLoadError: () => document.getElementById("fade").classList.add("hidden"),
-    
-    });
+        src: FILE,
+        canvas: canvas,
+        autoplay: true,
+        stateMachines: STATE_MACHINE,
+        layout: new rive.Layout({ fit: rive.Fit.Contain }),
+    onLoad: () => {
+        r.resizeDrawingSurfaceToCanvas();
+        document.getElementById("fade").classList.add("hidden");
+    },
+    onLoadError: () => document.getElementById("fade").classList.add("hidden"),
+});
 
     window.addEventListener("resize", () => r.resizeDrawingSurfaceToCanvas());
 
