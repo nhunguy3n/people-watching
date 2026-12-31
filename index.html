@@ -84,11 +84,15 @@
 
     window.addEventListener("resize", () => r.resizeDrawingSurfaceToCanvas());
 
-    let paused = false;
+    const ambience = new Audio("bgnoise.mp3");
+    ambience.loop = true;
+    ambience.volume = 0.1;
+
     canvas.addEventListener("click", () => {
-      paused = !paused;
-      if (paused) r.pause();
-      else r.play();
+      if (ambience.paused) {
+        ambience.play();
+    }
+
     });
   </script>
 </body>
